@@ -63,13 +63,10 @@ export const API = {
 
   // Stats API
   getStats: () => api.get('/stats').then(res => res.data),
-<<<<<<< HEAD
 
   // AI Assistant API for Creators
   askAiAssistant: (data) => api.post('/ai/assistant', data).then(res => res.data),
   aiChat: (data) => api.post('/ai/chat', data).then(res => res.data),
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 };
 
 export default api;

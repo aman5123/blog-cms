@@ -13,10 +13,7 @@ import userRoutes from './routes/userRoutes.js';
 import statsRoutes from './routes/statsRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import messageRoutes from './routes/messageRoutes.js';
-<<<<<<< HEAD
 import aiRoutes from './routes/aiRoutes.js';
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 
 dotenv.config();
 
@@ -41,10 +38,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/messages', messageRoutes);
-<<<<<<< HEAD
 app.use('/api/ai', aiRoutes);
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

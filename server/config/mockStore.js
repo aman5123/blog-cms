@@ -1,17 +1,10 @@
 // In-memory Mock Data Store for automatic fallback when MongoDB is offline
 
 export const mockCategories = [
-<<<<<<< HEAD
   { _id: 'cat1', id: 'cat1', name: 'Technology', slug: 'technology', description: 'Core software engineering, algorithms, and web tools.', postCount: 8 },
   { _id: 'cat2', id: 'cat2', name: 'Artificial Intelligence', slug: 'artificial-intelligence', description: 'LLMs, machine learning models, LangGraph, and automation.', postCount: 7 },
   { _id: 'cat3', id: 'cat3', name: 'Web Design', slug: 'web-design', description: 'UI/UX layout strategies, glassmorphism, and responsive CSS.', postCount: 5 },
   { _id: 'cat4', id: 'cat4', name: 'SaaS Strategy', slug: 'saas-strategy', description: 'Growth metrics, platform architecture, and product management.', postCount: 2 },
-=======
-  { _id: 'cat1', id: 'cat1', name: 'Technology', slug: 'technology', description: 'Core software engineering, algorithms, and web tools.', postCount: 2 },
-  { _id: 'cat2', id: 'cat2', name: 'Artificial Intelligence', slug: 'artificial-intelligence', description: 'LLMs, machine learning models, and automation.', postCount: 1 },
-  { _id: 'cat3', id: 'cat3', name: 'Web Design', slug: 'web-design', description: 'UI/UX layout strategies, glassmorphism, and responsive CSS.', postCount: 1 },
-  { _id: 'cat4', id: 'cat4', name: 'SaaS Strategy', slug: 'saas-strategy', description: 'Growth metrics, platform architecture, and product management.', postCount: 0 },
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 ];
 
 export const mockUsers = [
@@ -37,11 +30,7 @@ export const mockUsers = [
     email: 'admin@cms.com',
     password: '$2a$10$YourHashedPasswordHereOrMatchPassword', // admin123
     role: 'admin',
-<<<<<<< HEAD
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
-=======
-    avatar: 'https://unsplash.com/photos/a-lush-green-forest-filled-with-lots-of-trees-fWBZ9r4vO9M',
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     bio: 'Full Stack MERN Developer & System Architect.',
     website: 'https://github.com/aman5123',
     bookmarks: [],
@@ -56,11 +45,7 @@ export const mockUsers = [
     password: 'author123',
     role: 'author',
     avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
-<<<<<<< HEAD
     bio: 'Lead technical writer focusing on modern JS frameworks and AI integrations.',
-=======
-    bio: 'Lead technical writer focusing on JS frameworks.',
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     website: '',
     bookmarks: [],
     createdAt: new Date(),
@@ -85,16 +70,12 @@ export const getPosts = async (req, res) => {
   const posts = await Post.find().populate('category');
   res.json(posts);
 };</code></pre>
-<<<<<<< HEAD
       <h3>3. Type Validation & Boundary Sanitization</h3>
       <p>Validating incoming payloads before they touch the database eliminates subtle bugs and security vulnerabilities like NoSQL injection.</p>
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     `,
     summary: 'Learn best practices for structuring models, routes, and controllers in production MERN stack projects.',
     category: 'cat1',
     categoryName: 'Technology',
-<<<<<<< HEAD
     tags: ['JavaScript', 'React', 'NodeJS', 'MongoDB', 'Architecture'],
     coverImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800',
     status: 'published',
@@ -104,16 +85,6 @@ export const getPosts = async (req, res) => {
     author: 'user1',
     authorName: 'Aman',
     authorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
-=======
-    tags: ['JavaScript', 'React', 'NodeJS', 'MongoDB'],
-    coverImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800',
-    status: 'published',
-    views: 1420,
-    readingTime: '4 min read',
-    author: 'user1',
-    authorName: 'Aman',
-    authorAvatar: 'https://i.pinimg.com/1200x/c8/2d/e9/c82de9e526c2777a21778abfd8e250e0.jpg',
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     publishDate: new Date('2026-06-15'),
     createdAt: new Date('2026-06-15'),
   },
@@ -127,12 +98,9 @@ export const getPosts = async (req, res) => {
       <p>Large Language Models are transforming how digital content is planned, created, and optimized. From automated tagging to real-time draft suggestions, AI tools provide immense leverage to modern editorial teams.</p>
       <h3>Contextual Summarization</h3>
       <p>By generating quick 2-sentence summaries from long-form technical articles, platforms can significantly improve reader engagement and click-through rates on search grids.</p>
-<<<<<<< HEAD
       <h3>Human-in-the-Loop Editorial Loops</h3>
       <p>The highest quality publications don't let AI run on autopilot. Instead, they use agentic checkpoints where human writers review, steer, and fact-check every section before publishing.</p>
       <blockquote>"AI doesn't replace the author; it amplifies curiosity and clears away formatting roadblocks."</blockquote>
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     `,
     summary: 'How artificial intelligence and generative models are reshaping digital blogging ecosystems.',
     category: 'cat2',
@@ -140,20 +108,12 @@ export const getPosts = async (req, res) => {
     tags: ['AI', 'LLM', 'ContentStrategy', 'Automation'],
     coverImage: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?w=800',
     status: 'published',
-<<<<<<< HEAD
     views: 1980,
     likes: 62,
     readingTime: '3 min read',
     author: 'user2',
     authorName: 'Ayush Srivastav',
     authorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
-=======
-    views: 980,
-    readingTime: '3 min read',
-    author: 'user2',
-    authorName: 'Ayush Srivastav',
-    authorAvatar: 'https://i.pinimg.com/736x/3e/dc/c3/3edcc32442cf0f3173b7852dc53a3618.jpg',
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     publishDate: new Date('2026-06-18'),
     createdAt: new Date('2026-06-18'),
   },
@@ -169,7 +129,6 @@ export const getPosts = async (req, res) => {
       <pre><code>:root {
   --surface: rgba(255, 255, 255, 0.7);
   --backdrop: blur(12px);
-<<<<<<< HEAD
   --border: rgba(255, 255, 255, 0.2);
 }
 [data-theme="dark"] {
@@ -178,12 +137,6 @@ export const getPosts = async (req, res) => {
 }</code></pre>
       <h3>Color Contrast and Accessibility (WCAG 2.1)</h3>
       <p>Frosted glass can inadvertently wash out text. Always maintain at least a 4.5:1 contrast ratio between your typography and blurred background contents.</p>
-=======
-}
-[data-theme="dark"] {
-  --surface: rgba(15, 23, 42, 0.75);
-}</code></pre>
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     `,
     summary: 'A step-by-step design guide to implementing adaptive themes with CSS custom properties.',
     category: 'cat3',
@@ -191,7 +144,6 @@ export const getPosts = async (req, res) => {
     tags: ['CSS', 'UI/UX', 'Glassmorphism', 'DesignSystem'],
     coverImage: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800',
     status: 'published',
-<<<<<<< HEAD
     views: 1250,
     likes: 39,
     readingTime: '5 min read',
@@ -760,16 +712,6 @@ refactor: decouple LangGraph state nodes into discrete modules</code></pre>
     publishDate: new Date('2026-08-08'),
     createdAt: new Date('2026-08-08'),
   },
-=======
-    views: 750,
-    readingTime: '5 min read',
-    author: 'user1',
-    authorName: 'Aman',
-    authorAvatar: 'https://i.pinimg.com/1200x/c8/2d/e9/c82de9e526c2777a21778abfd8e250e0.jpg',
-    publishDate: new Date('2026-06-20'),
-    createdAt: new Date('2026-06-20'),
-  },
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 ];
 
 export const mockComments = [
@@ -780,7 +722,6 @@ export const mockComments = [
     postTitle: 'Mastering Clean Code Architecture in MERN Applications',
     author: 'John Doe',
     email: 'user@cms.com',
-<<<<<<< HEAD
     content: 'Fantastic architecture breakdown by Aman! Clean controller decoupling makes long-term maintenance so much easier.',
     status: 'approved',
     createdAt: new Date(),
@@ -804,9 +745,6 @@ export const mockComments = [
     author: 'Marcus Brody',
     email: 'marcus@techreview.io',
     content: 'Gemini 1.5 Flash TTFT speed is incredible. The token caching tips here immediately slashed our inference budget.',
-=======
-    content: 'Fantastic article by Aman! Clean architecture makes long-term maintenance so much easier.',
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     status: 'approved',
     createdAt: new Date(),
   },

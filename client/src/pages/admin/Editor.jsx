@@ -1,10 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Sidebar from '../../components/Sidebar';
-<<<<<<< HEAD
 import AISidebar from '../../components/AISidebar';
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../components/ToastContainer';
@@ -25,10 +22,7 @@ export default function Editor() {
   const [content, setContent] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [tags, setTags] = useState('');
-<<<<<<< HEAD
   const [customTagInput, setCustomTagInput] = useState('');
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
   const [coverImage, setCoverImage] = useState('');
   const [status, setStatus] = useState('published');
   const [categories, setCategories] = useState([]);
@@ -38,7 +32,6 @@ export default function Editor() {
   const [autosaveTime, setAutosaveTime] = useState(null);
   const [wordCount, setWordCount] = useState(0);
 
-<<<<<<< HEAD
   // Derived tag list
   const tagArray = tags
     ? tags.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean)
@@ -86,8 +79,6 @@ export default function Editor() {
     }
   }, [editId]);
 
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
   useEffect(() => {
     API.getCategories().then(setCategories).catch(() => {});
     if (editId) loadPost(editId);
@@ -188,7 +179,6 @@ export default function Editor() {
   };
 
   const handleSave = async (publishStatus) => {
-<<<<<<< HEAD
     let finalTitle = title.trim();
 
     // Auto-extract title if user hasn't typed in the headline field
@@ -212,12 +202,6 @@ export default function Editor() {
       }
     }
 
-=======
-    if (!title.trim()) {
-      showToast('Title is required', 'warning');
-      return;
-    }
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     if (!content.trim()) {
       showToast('Article content cannot be empty', 'warning');
       return;
@@ -225,7 +209,6 @@ export default function Editor() {
     setSaving(true);
     const finalStatus = publishStatus || status;
     const payload = {
-<<<<<<< HEAD
       title: finalTitle,
       content,
       categoryId: categoryId || (categories[0]?.id || categories[0]?._id || 'cat1'),
@@ -234,16 +217,6 @@ export default function Editor() {
       status: finalStatus,
       authorName: currentUser?.name || 'Aman (Lead Developer)',
       authorAvatar: currentUser?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
-=======
-      title,
-      content,
-      categoryId: categoryId || (categories[0]?.id || categories[0]?._id),
-      tags,
-      coverImage: coverImage || 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800',
-      status: finalStatus,
-      authorName: currentUser?.name || 'Author',
-      authorAvatar: currentUser?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     };
 
     try {
@@ -264,7 +237,6 @@ export default function Editor() {
     }
   };
 
-<<<<<<< HEAD
   // AI Assistant Agent Trigger
   const handleRunAiAgent = async () => {
     setAiLoading(true);
@@ -300,8 +272,6 @@ export default function Editor() {
     setAiModalOpen(false);
   };
 
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
   const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
   return (
@@ -316,7 +286,6 @@ export default function Editor() {
           </div>
           <div className="topbar-right">
             <button className="btn-icon" onClick={toggleTheme}><i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i></button>
-<<<<<<< HEAD
             <button
               className="btn btn-primary"
               style={{ padding: '6px 14px', fontSize: '0.85rem', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', border: 'none' }}
@@ -324,8 +293,6 @@ export default function Editor() {
             >
               <i className="fas fa-wand-magic-sparkles" style={{ marginRight: '6px' }}></i> AI
             </button>
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
             <Link to="/admin/posts" className="btn btn-secondary" style={{ fontSize: '0.85rem' }}>
               <i className="fas fa-arrow-left"></i> Back to Posts
             </Link>
@@ -348,13 +315,8 @@ export default function Editor() {
                   onChange={(e) => setTitle(e.target.value)}
                 />
 
-<<<<<<< HEAD
                 {/* Editor / Preview & AI Assistant Controls */}
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-=======
-                {/* Editor / Preview Toggle */}
-                <div style={{ display: 'flex', gap: '8px' }}>
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
                   <button
                     className={`category-tab ${!previewMode ? 'active' : ''}`}
                     onClick={() => setPreviewMode(false)}
@@ -367,7 +329,6 @@ export default function Editor() {
                   >
                     <i className="fas fa-eye" style={{ marginRight: '6px' }}></i> Preview
                   </button>
-<<<<<<< HEAD
 
                   {/* AI Writing Assistant Button */}
                   <button
@@ -380,9 +341,6 @@ export default function Editor() {
                   </button>
 
                   <span style={{ marginLeft: 'auto', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-=======
-                  <span style={{ marginLeft: 'auto', fontSize: '0.85rem', color: 'var(--text-muted)', alignSelf: 'center' }}>
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
                     {wordCount} words &bull; ~{readingTime} min read
                   </span>
                 </div>
@@ -499,7 +457,6 @@ export default function Editor() {
                   </select>
                 </div>
 
-<<<<<<< HEAD
                 {/* Custom Tags Section */}
                 <div className="editor-option-group">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
@@ -590,18 +547,6 @@ export default function Editor() {
                       ))}
                     </div>
                   </div>
-=======
-                {/* Tags */}
-                <div className="editor-option-group">
-                  <label className="form-label">Tags <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(comma-separated)</span></label>
-                  <input
-                    type="text"
-                    className="editor-input"
-                    placeholder="React, NodeJS, Technology..."
-                    value={tags}
-                    onChange={(e) => setTags(e.target.value)}
-                  />
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
                 </div>
 
                 {/* Status */}
@@ -637,7 +582,6 @@ export default function Editor() {
           )}
         </div>
       </main>
-<<<<<<< HEAD
 
       {/* AI Writing Assistant Sidebar */}
       <AISidebar
@@ -749,8 +693,6 @@ export default function Editor() {
           </div>
         </div>
       )}
-=======
->>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     </div>
   );
 }

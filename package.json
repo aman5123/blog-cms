@@ -10,7 +10,7 @@
     "client": "npm run dev --prefix client",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "seed": "node server/seed.js",
-    "build": "npm run build --prefix client"
+    "build": "npm install --prefix client --legacy-peer-deps && npm run build --prefix client"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
