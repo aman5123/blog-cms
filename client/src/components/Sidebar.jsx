@@ -10,6 +10,7 @@ export default function Sidebar({ isOpen, onClose }) {
     { label: 'Dashboard', path: '/admin', icon: 'fa-chart-pie' },
     { label: 'Posts', path: '/admin/posts', icon: 'fa-newspaper' },
     { label: 'Write Post', path: '/admin/editor', icon: 'fa-edit' },
+    { label: 'Explore Blog', path: '/', icon: 'fa-globe' },
     ...(isAdmin ? [
       { label: 'Comments', path: '/admin/comments', icon: 'fa-comments' },
       { label: 'Users', path: '/admin/users', icon: 'fa-users' },

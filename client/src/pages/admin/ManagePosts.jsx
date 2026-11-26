@@ -19,6 +19,7 @@ export default function ManagePosts() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedPostIds, setSelectedPostIds] = useState([]);
+  const [activeScope, setActiveScope] = useState('my'); // 'my' or 'all'
 
   useEffect(() => {
     fetchPosts();
@@ -121,18 +122,22 @@ export default function ManagePosts() {
     showToast('Posts database exported as JSON', 'info');
   };
 
+  const currentId = currentUser?.id || currentUser?._id;
+  const isPostMine = (p) =>
+    (p.author?._id || p.author || p.authorId) === currentId ||
+    p.authorName === currentUser?.name ||
+    p.authorName === currentUser?.username;
+
+  const myPostsCount = posts.filter(isPostMine).length;
+  const allPostsCount = posts.length;
+
   const filteredPosts = posts.filter((p) => {
     const matchesSearch =
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.categoryName.toLowerCase().includes(searchQuery.toLowerCase());
+      p.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.categoryName?.toLowerCase().includes(searchQuery.toLowerCase());
 
-    if (!isAdmin) {
-      const currentId = currentUser?.id || currentUser?._id;
-      const isOwner =
-        (p.author?._id || p.author || p.authorId) === currentId ||
-        p.authorName === currentUser?.name ||
-        p.authorName === currentUser?.username;
-      return matchesSearch && isOwner;
+    if (!isAdmin && activeScope === 'my') {
+      return matchesSearch && isPostMine(p);
     }
 
     return matchesSearch;
@@ -169,6 +174,26 @@ export default function ManagePosts() {
               </button>
               <Link to="/admin/editor" className="btn btn-primary"><i className="fas fa-plus"></i> New Post</Link>
             </div>
+          </div>
+
+          {/* Scope selection (My vs All Articles) */}
+          <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
+            <button
+              className={`category-tab ${activeScope === 'my' ? 'active' : ''}`}
+              onClick={() => setActiveScope('my')}
+              style={{ padding: '8px 16px', fontSize: '0.9rem' }}
+            >
+              <i className="fas fa-user-edit" style={{ marginRight: '6px' }}></i>
+              My Articles ({myPostsCount})
+            </button>
+            <button
+              className={`category-tab ${activeScope === 'all' ? 'active' : ''}`}
+              onClick={() => setActiveScope('all')}
+              style={{ padding: '8px 16px', fontSize: '0.9rem' }}
+            >
+              <i className="fas fa-globe" style={{ marginRight: '6px' }}></i>
+              All Published Articles ({allPostsCount})
+            </button>
           </div>
 
           {/* Filter & Bulk Actions Toolbar */}
@@ -246,14 +271,35 @@ export default function ManagePosts() {
                   <tbody>
                     {filteredPosts.length === 0 ? (
                       <tr>
-                        <td colSpan="8" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '40px' }}>
-                          No posts found.
+                        <td colSpan="8" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '50px 20px' }}>
+                          <i className="fas fa-feather-alt" style={{ fontSize: '2.5rem', color: 'var(--primary)', marginBottom: '14px', display: 'block', opacity: 0.6 }}></i>
+                          <h3 style={{ fontSize: '1.15rem', marginBottom: '8px', color: 'var(--text)' }}>
+                            {activeScope === 'my' ? "You haven't authored any articles yet" : "No articles found matching filters"}
+                          </h3>
+                          <p style={{ maxWidth: '420px', margin: '0 auto 18px', fontSize: '0.88rem' }}>
+                            {activeScope === 'my'
+                              ? "Create your first article using our smart AI Assistant, or switch to All Published Articles to see community stories."
+                              : "Try adjusting your search terms or status filters."}
+                          </p>
+                          {activeScope === 'my' && (
+                            <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+                              <Link to="/admin/editor" className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
+                                <i className="fas fa-plus"></i> Write First Article
+                              </Link>
+                              <button className="btn btn-secondary" onClick={() => setActiveScope('all')} style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
+                                <i className="fas fa-globe"></i> View All Articles
+                              </button>
+                            </div>
+                          )}
                         </td>
                       </tr>
                     ) : (
                       filteredPosts.map((post) => {
                         const id = post.id || post._id;
                         const isSelected = selectedPostIds.includes(id);
+                        const isMine = isPostMine(post);
+                        const canModify = isAdmin || isMine;
+
                         return (
                           <tr key={id} style={{ backgroundColor: isSelected ? 'rgba(79, 70, 229, 0.08)' : 'transparent' }}>
                             <td>
@@ -277,36 +323,59 @@ export default function ManagePosts() {
                               </div>
                             </td>
                             <td>{post.categoryName}</td>
-                            <td>{post.authorName}</td>
+                            <td>
+                              {post.authorName}
+                              {isMine && <span style={{ marginLeft: '6px', fontSize: '0.72rem', background: 'var(--primary)', color: '#fff', padding: '2px 6px', borderRadius: '4px' }}>You</span>}
+                            </td>
                             <td>{new Date(post.publishDate || post.createdAt).toLocaleDateString()}</td>
                             <td>
-                              <button
-                                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
-                                onClick={() => handleToggleStatus(post)}
-                                title="Click to toggle status"
-                              >
+                              {canModify ? (
+                                <button
+                                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+                                  onClick={() => handleToggleStatus(post)}
+                                  title="Click to toggle status"
+                                >
+                                  <span className={`badge ${post.status === 'published' ? 'badge-success' : 'badge-warning'}`}>
+                                    {post.status} <i className="fas fa-sync-alt" style={{ marginLeft: '4px', fontSize: '0.7rem' }}></i>
+                                  </span>
+                                </button>
+                              ) : (
                                 <span className={`badge ${post.status === 'published' ? 'badge-success' : 'badge-warning'}`}>
-                                  {post.status} <i className="fas fa-sync-alt" style={{ marginLeft: '4px', fontSize: '0.7rem' }}></i>
+                                  {post.status}
                                 </span>
-                              </button>
+                              )}
                             </td>
                             <td>{post.views}</td>
                             <td>
                               <div className="actions-cell">
-                                <button
+                                <a
+                                  href={`/post/${post.slug || id}`}
+                                  target="_blank"
+                                  rel="noreferrer"
                                   className="btn-action"
-                                  title="Edit Post"
-                                  onClick={() => navigate(`/admin/editor?id=${id}`)}
+                                  title="View Article Live"
+                                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
                                 >
-                                  <i className="fas fa-edit"></i>
-                                </button>
-                                <button
-                                  className="btn-action btn-action-delete"
-                                  title="Delete Post"
-                                  onClick={() => handleDelete(id, post.title)}
-                                >
-                                  <i className="fas fa-trash"></i>
-                                </button>
+                                  <i className="fas fa-external-link-alt"></i>
+                                </a>
+                                {canModify && (
+                                  <>
+                                    <button
+                                      className="btn-action"
+                                      title="Edit Post"
+                                      onClick={() => navigate(`/admin/editor?id=${id}`)}
+                                    >
+                                      <i className="fas fa-edit"></i>
+                                    </button>
+                                    <button
+                                      className="btn-action btn-action-delete"
+                                      title="Delete Post"
+                                      onClick={() => handleDelete(id, post.title)}
+                                    >
+                                      <i className="fas fa-trash"></i>
+                                    </button>
+                                  </>
+                                )}
                               </div>
                             </td>
                           </tr>

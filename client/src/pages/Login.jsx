@@ -20,11 +20,7 @@ export default function Login() {
     try {
       const user = await login(email, password);
       showToast(`Welcome back, ${user.name}!`, 'success');
-      if (user.role === 'admin' || user.role === 'author') {
-        navigate('/admin');
-      } else {
-        navigate('/');
-      }
+      navigate('/');
     } catch (err) {
       showToast(err.response?.data?.message || 'Invalid email or password', 'error');
     } finally {

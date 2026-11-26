@@ -21,7 +21,7 @@ export default function Register() {
     try {
       const user = await register({ username, name, email, password });
       showToast(`Account created! Welcome, ${user.name}`, 'success');
-      navigate('/admin');
+      navigate('/');
     } catch (err) {
       showToast(err.response?.data?.message || 'Registration failed', 'error');
     } finally {

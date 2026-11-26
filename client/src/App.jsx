@@ -45,7 +45,7 @@ function PrivateRoute({ children, adminOnly = false }) {
 function PublicOnlyRoute({ children }) {
   const { currentUser, loading } = useAuth();
   if (loading) return null;
-  if (currentUser) return <Navigate to="/admin" replace />;
+  if (currentUser) return <Navigate to="/" replace />;
   return children;
 }
 

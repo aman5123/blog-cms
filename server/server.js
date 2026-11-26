@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { connectDB, isInMemoryFallback } from './config/db.js';
+import { autoSeedIfEmpty } from './seed.js';
 import authRoutes from './routes/authRoutes.js';
 import postRoutes from './routes/postRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
@@ -61,6 +62,7 @@ app.get('*', (req, res, next) => {
 // Boot Server & Connect Database
 const startServer = async () => {
   await connectDB();
+  await autoSeedIfEmpty();
   app.listen(PORT, () => {
     console.log(`🚀 CMS Blog Backend Server running on http://localhost:${PORT}`);
   });

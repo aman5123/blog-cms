@@ -134,6 +134,57 @@ export const seedDatabase = async () => {
   }
 };
 
+export const autoSeedIfEmpty = async () => {
+  try {
+    const postCount = await Post.countDocuments();
+    if (postCount === 0) {
+      console.log('🌱 Database is empty. Auto-seeding initial categories, users, and 20 articles...');
+
+      let categories = await Category.find();
+      if (categories.length === 0) {
+        categories = await Category.insertMany(initialCategoriesData);
+        console.log(`Auto-seed: Created ${categories.length} categories.`);
+      }
+
+      let users = await User.find();
+      if (users.length === 0) {
+        for (const u of initialUsersData) {
+          const user = await User.create(u);
+          users.push(user);
+        }
+        console.log(`Auto-seed: Created ${users.length} users.`);
+      }
+
+      const admin = users.find((u) => u.role === 'admin') || users[0];
+      const author = users.find((u) => u.role === 'author') || users[0];
+      const categoryMap = {};
+      categories.forEach(c => { categoryMap[c.name] = c._id; });
+
+      const postsData = initialPostsData(
+        admin._id,
+        author._id,
+        categoryMap
+      );
+      const posts = await Post.insertMany(postsData);
+      console.log(`Auto-seed: Created ${posts.length} articles in database.`);
+
+      // Seed first comment
+      const commentCount = await Comment.countDocuments();
+      if (commentCount === 0 && posts.length > 0) {
+        await Comment.create({
+          post: posts[0]._id,
+          author: 'John Doe',
+          email: 'user@cms.com',
+          content: 'Fantastic article! Clean architecture makes long-term maintenance so much easier.',
+          status: 'approved',
+        });
+      }
+    }
+  } catch (error) {
+    console.warn('⚠️ Auto-seed check failed or skipped:', error.message);
+  }
+};
+
 if (process.argv[1] && process.argv[1].endsWith('seed.js')) {
   seedDatabase();
 }

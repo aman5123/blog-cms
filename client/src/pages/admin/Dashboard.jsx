@@ -74,6 +74,7 @@ export default function Dashboard() {
           publishedPosts: myPosts.filter((p) => p.status === 'published').length,
           draftPosts: myPosts.filter((p) => p.status === 'draft').length,
           totalViews: myPosts.reduce((sum, p) => sum + (p.views || 0), 0),
+          totalComments: statsData.totalComments || 0,
         });
       } else {
         setRecentPosts(postsData.slice(0, 5));
@@ -198,8 +199,21 @@ export default function Dashboard() {
                   Traffic & Engagement Analytics
                 </span>
               </div>
-              <div style={{ height: '300px' }}>
-                {chartData ? <Line data={chartData} options={{ responsive: true, maintainAspectRatio: false }} /> : null}
+              <div style={{ height: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {!isAdmin && stats.totalPosts === 0 ? (
+                  <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '20px' }}>
+                    <i className="fas fa-chart-line" style={{ fontSize: '2.5rem', color: 'var(--primary)', marginBottom: '12px', opacity: 0.5, display: 'block' }}></i>
+                    <h4 style={{ fontSize: '1.05rem', color: 'var(--text)', marginBottom: '6px' }}>No traffic recorded yet</h4>
+                    <p style={{ fontSize: '0.85rem', maxWidth: '320px', margin: '0 auto 14px' }}>
+                      Publish your first article to track live page views and reader engagement!
+                    </p>
+                    <Link to="/admin/editor" className="btn btn-primary" style={{ padding: '6px 14px', fontSize: '0.82rem' }}>
+                      <i className="fas fa-plus"></i> Write Article
+                    </Link>
+                  </div>
+                ) : chartData ? (
+                  <Line data={chartData} options={{ responsive: true, maintainAspectRatio: false }} />
+                ) : null}
               </div>
             </div>
 
@@ -258,24 +272,41 @@ export default function Dashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  {recentPosts.map((p) => (
-                    <tr key={p.id || p._id}>
-                      <td>
-                        <div className="table-post-cell">
-                          <img src={p.coverImage} alt={p.title} className="table-post-img" />
-                          <span className="table-post-title">{p.title}</span>
+                  {recentPosts.length === 0 ? (
+                    <tr>
+                      <td colSpan="5" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '36px 20px' }}>
+                        <i className="fas fa-feather-alt" style={{ fontSize: '2rem', color: 'var(--primary)', marginBottom: '10px', opacity: 0.5, display: 'block' }}></i>
+                        <p style={{ margin: '0 0 10px', fontSize: '0.95rem' }}>You haven't published any articles yet.</p>
+                        <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+                          <Link to="/admin/editor" className="btn btn-primary" style={{ padding: '6px 14px', fontSize: '0.82rem' }}>
+                            <i className="fas fa-plus"></i> Write First Article
+                          </Link>
+                          <Link to="/admin/posts" className="btn btn-secondary" style={{ padding: '6px 14px', fontSize: '0.82rem' }}>
+                            <i className="fas fa-globe"></i> Explore Community Posts
+                          </Link>
                         </div>
                       </td>
-                      <td>{p.categoryName}</td>
-                      <td>{new Date(p.publishDate).toLocaleDateString()}</td>
-                      <td>
-                        <span className={`badge ${p.status === 'published' ? 'badge-success' : 'badge-warning'}`}>
-                          {p.status}
-                        </span>
-                      </td>
-                      <td>{p.views}</td>
                     </tr>
-                  ))}
+                  ) : (
+                    recentPosts.map((p) => (
+                      <tr key={p.id || p._id}>
+                        <td>
+                          <div className="table-post-cell">
+                            <img src={p.coverImage} alt={p.title} className="table-post-img" onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800'; }} />
+                            <a href={`/post/${p.slug || p.id || p._id}`} target="_blank" rel="noreferrer" className="table-post-title">{p.title}</a>
+                          </div>
+                        </td>
+                        <td>{p.categoryName}</td>
+                        <td>{new Date(p.publishDate || p.createdAt).toLocaleDateString()}</td>
+                        <td>
+                          <span className={`badge ${p.status === 'published' ? 'badge-success' : 'badge-warning'}`}>
+                            {p.status}
+                          </span>
+                        </td>
+                        <td>{p.views}</td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>

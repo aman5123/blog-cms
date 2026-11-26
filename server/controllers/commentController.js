@@ -10,7 +10,7 @@ export const getComments = async (req, res) => {
 
     if (isInMemoryFallback) {
       let filtered = [...mockComments];
-      if (postId) filtered = filtered.filter((c) => c.post === postId);
+      if (postId) filtered = filtered.filter((c) => c.post === postId || c.postId === postId);
       if (status) filtered = filtered.filter((c) => c.status === status);
       return res.json(filtered);
     }
@@ -20,7 +20,6 @@ export const getComments = async (req, res) => {
     if (status) query.status = status;
 
     const comments = await Comment.find(query).populate('post', 'title slug').sort({ createdAt: -1 });
-    if (comments.length === 0) return res.json(mockComments);
 
     const formatted = comments.map(c => ({
       id: c._id,
@@ -37,7 +36,7 @@ export const getComments = async (req, res) => {
 
     res.json(formatted);
   } catch (error) {
-    res.json(mockComments);
+    res.json([]);
   }
 };
 

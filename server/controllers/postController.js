@@ -54,8 +54,28 @@ export const getPosts = async (req, res) => {
       .populate('author', 'name avatar username')
       .sort({ createdAt: -1 });
 
-    if (posts.length === 0 && !status && !categoryId && !search) {
-      return res.json(mockPosts);
+    if (posts.length === 0) {
+      const totalInDb = await Post.countDocuments().catch(() => 0);
+      if (totalInDb === 0) {
+        let filtered = [...mockPosts];
+        if (status) filtered = filtered.filter((p) => p.status === status);
+        if (categoryId) {
+          filtered = filtered.filter(
+            (p) =>
+              p.category === categoryId ||
+              p.categoryName?.toLowerCase() === categoryId.toLowerCase()
+          );
+        }
+        if (search) {
+          const q = search.toLowerCase();
+          filtered = filtered.filter(
+            (p) =>
+              p.title.toLowerCase().includes(q) ||
+              p.tags?.some((t) => t.toLowerCase().includes(q))
+          );
+        }
+        return res.json(filtered);
+      }
     }
 
     const formattedPosts = posts.map((post) => ({
