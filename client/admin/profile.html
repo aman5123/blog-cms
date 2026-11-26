@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Author Profile - CMS Admin</title>
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="../public/index.html" class="logo"><i class="fas fa-cubes"></i> CMS<span>Blog</span></a>
+        <button class="sidebar-toggle" id="sidebar-close-btn" style="display:none;"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html" class="sidebar-item-link" id="link-dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="posts.html" class="sidebar-item-link" id="link-posts"><i class="fas fa-newspaper"></i> Posts</a></li>
+        <li><a href="editor.html" class="sidebar-item-link" id="link-editor"><i class="fas fa-edit"></i> Write Post</a></li>
+        <li class="admin-only"><a href="comments.html" class="sidebar-item-link" id="link-comments"><i class="fas fa-comments"></i> Comments</a></li>
+        <li class="admin-only"><a href="users.html" class="sidebar-item-link" id="link-users"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="settings.html" class="sidebar-item-link" id="link-settings"><i class="fas fa-cog"></i> Settings</a></li>
+        <li><a href="profile.html" class="sidebar-item-link" id="link-profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <img id="sidebar-avatar" src="" alt="User" class="sidebar-user-avatar">
+        <div class="sidebar-user-info">
+          <span id="sidebar-username" class="sidebar-user-name">Loading...</span>
+          <span id="sidebar-role" class="sidebar-user-role">Role</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-open-btn"><i class="fas fa-bars"></i></button>
+          <span style="font-weight: 600; font-size:1.1rem; color:var(--text);" id="topbar-title">Author Profile</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-icon" id="admin-theme-toggle" title="Toggle Theme"><i id="admin-theme-icon" class="fas fa-moon"></i></button>
+          <a href="../public/index.html" class="btn btn-secondary btn-icon" title="View Site"><i class="fas fa-external-link-alt"></i></a>
+          <button id="admin-logout-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="admin-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem;">Edit Profile</h1>
+            <p class="page-title-desc">Update your personal details, biographies, and author profile pictures.</p>
+          </div>
+        </div>
+
+        <!-- Profile Form Card -->
+        <div class="dashboard-card" style="padding:40px;">
+          <form id="profile-settings-form" style="display:flex; flex-direction:column; gap:28px;">
+            <!-- Avatar Upload Area -->
+            <div class="profile-avatar-upload">
+              <img id="profile-avatar-preview" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" alt="Avatar Preview" class="avatar-preview">
+              <div class="avatar-upload-actions">
+                <label class="avatar-upload-btn-label">
+                  <i class="fas fa-cloud-upload-alt" style="margin-right:6px;"></i> Change Picture
+                  <input type="file" id="profile-avatar-file" accept="image/*">
+                </label>
+                <span style="font-size:0.8rem; color:var(--text-muted);">PNG or JPG. Max size 2MB.</span>
+              </div>
+            </div>
+
+            <!-- Profile Info Form Grid -->
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="profile-name">Full Name</label>
+                <input type="text" id="profile-name" class="editor-input" required placeholder="Alex Rivera">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profile-username-input">Username</label>
+                <input type="text" id="profile-username-input" class="editor-input" readonly style="background-color:var(--background); cursor:not-allowed;">
+              </div>
+
+              <div class="form-group form-grid-full">
+                <label class="form-label" for="profile-email-input">Email Address</label>
+                <input type="email" id="profile-email-input" class="editor-input" readonly style="background-color:var(--background); cursor:not-allowed;">
+              </div>
+
+              <div class="form-group form-grid-full">
+                <label class="form-label" for="profile-bio">Biography</label>
+                <textarea id="profile-bio" class="editor-input" style="min-height:120px; resize:vertical;" placeholder="Describe your background..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start; padding: 12px 24px;"><i class="fas fa-save" style="margin-right:6px;"></i> Save Profile Details</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/auth.js"></script>
+  <script type="module">
+    import { API } from '../js/api.js';
+    import { showToast } from '../js/blog.js';
+
+    let activeUser = null;
+    let avatarBase64 = "";
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      activeUser = await API.getCurrentUser();
+      if (!activeUser) return;
+
+      // Fill inputs
+      document.getElementById('profile-name').value = activeUser.name || "";
+      document.getElementById('profile-username-input').value = `@${activeUser.username}`;
+      document.getElementById('profile-email-input').value = activeUser.email;
+      document.getElementById('profile-bio').value = activeUser.bio || "";
+      
+      if (activeUser.avatar) {
+        avatarBase64 = activeUser.avatar;
+        document.getElementById('profile-avatar-preview').src = activeUser.avatar;
+      }
+
+      // Bind avatar loader preview
+      const avatarFile = document.getElementById('profile-avatar-file');
+      avatarFile.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            avatarBase64 = event.target.result;
+            document.getElementById('profile-avatar-preview').src = avatarBase64;
+            showToast("Avatar image preview loaded", "success");
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Bind save details
+      document.getElementById('profile-settings-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('profile-name').value.trim();
+        const bio = document.getElementById('profile-bio').value.trim();
+
+        try {
+          await API.updateUser(activeUser.id, {
+            name,
+            bio,
+            avatar: avatarBase64
+          });
+          showToast("Profile details updated successfully!", "success");
+          
+          // Re-render layout footers
+          const refreshedUser = await API.getCurrentUser();
+          document.getElementById('sidebar-avatar').src = refreshedUser.avatar;
+          document.getElementById('sidebar-username').textContent = refreshedUser.name || refreshedUser.username;
+
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

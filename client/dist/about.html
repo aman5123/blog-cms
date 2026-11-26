@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - CMS Blog Platform</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Learn more about our team, goals, and content strategy philosophy.">
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <nav class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="logo" id="site-logo">
+        <i class="fas fa-cubes"></i> CMS<span>Blog</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions-container">
+        <!-- Injected dynamically by blog.js based on auth state -->
+        <button class="btn-icon" id="theme-toggle" title="Toggle Theme"><i id="theme-icon" class="fas fa-moon"></i></button>
+        <button class="btn-icon" id="bookmarks-toggle" title="View Bookmarks"><i class="fas fa-bookmark"></i></button>
+        <a href="login.html" class="btn btn-secondary">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- About Content -->
+  <main class="container" style="padding: 60px 0;">
+    <div style="max-width: 800px; margin: 0 auto 60px; text-align: center;">
+      <span class="hero-tag" style="margin-bottom: 16px;">Our Vision</span>
+      <h1 style="font-size: 2.75rem; margin-bottom: 24px; font-weight:800;">We empower creative developers.</h1>
+      <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.7;">Our mission is to create a lightweight, blazing-fast, and modular content management ecosystem that removes the friction of publishing technical insights, design architectures, and modern workflows.</p>
+    </div>
+
+    <div class="hero-grid" style="margin-bottom: 80px; align-items: center;">
+      <div class="hero-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80" alt="Team Work" style="width: 100%; height: 350px; object-fit: cover;">
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <h2 style="font-size: 2rem;">Why Vanilla Technology?</h2>
+        <p style="color: var(--text-muted);">In a world filled with heavy frameworks and high bundle sizes, we focus on vanilla performance. By utilizing native browser APIs, ES6 modules, and customized CSS custom properties, we deliver state-of-the-art designs with near-zero latency.</p>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:10px;">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <i class="fas fa-bolt" style="color: var(--warning); font-size:1.25rem; margin-top:3px;"></i>
+            <div>
+              <strong style="display:block;">Ultra Lightweight</strong>
+              <span style="color: var(--text-muted); font-size:0.9rem;">No libraries to compile, load or bundle. Instantly ready.</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <i class="fas fa-shield-alt" style="color: var(--primary); font-size:1.25rem; margin-top:3px;"></i>
+            <div>
+              <strong style="display:block;">Decoupled Architecture</strong>
+              <span style="color: var(--text-muted); font-size:0.9rem;">Mock API abstraction makes transitioning to REST services trivial.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <section style="margin-bottom: 40px;">
+      <h2 style="font-size: 2rem; text-align: center; margin-bottom: 40px;">Editorial Leadership</h2>
+      
+      <div class="posts-grid">
+        <div style="background-color: var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:30px; text-align:center; display:flex; flex-direction:column; gap:16px; align-items:center;">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Alex Rivera" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+          <div>
+            <h3 style="font-size: 1.2rem; margin-bottom:4px;">Alex Rivera</h3>
+            <span style="color: var(--primary); font-weight:600; font-size:0.85rem; text-transform:uppercase;">Lead Developer</span>
+          </div>
+          <p style="color: var(--text-muted); font-size:0.9rem;">Lead programmer building clean APIs and high-performance vanilla components.</p>
+        </div>
+
+        <div style="background-color: var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:30px; text-align:center; display:flex; flex-direction:column; gap:16px; align-items:center;">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80" alt="Jane Doe" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+          <div>
+            <h3 style="font-size: 1.2rem; margin-bottom:4px;">Jane Doe</h3>
+            <span style="color: var(--primary); font-weight:600; font-size:0.85rem; text-transform:uppercase;">Content Strategist</span>
+          </div>
+          <p style="color: var(--text-muted); font-size:0.9rem;">Journalist overseeing content trends, strategy development, and editorial calendars.</p>
+        </div>
+
+        <div style="background-color: var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:30px; text-align:center; display:flex; flex-direction:column; gap:16px; align-items:center;">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Marcus Vance" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+          <div>
+            <h3 style="font-size: 1.2rem; margin-bottom:4px;">Marcus Vance</h3>
+            <span style="color: var(--primary); font-weight:600; font-size:0.85rem; text-transform:uppercase;">Creative Director</span>
+          </div>
+          <p style="color: var(--text-muted); font-size:0.9rem;">Visual designer creating stunning glassmorphic UI systems and layouts.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3><i class="fas fa-cubes"></i> CMS<span>Blog</span></h3>
+        <p>A professional frontend-only CMS blog platform built with vanilla HTML, CSS, and JS. Zero dependencies, maximum performance.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Member Portal</h4>
+        <ul class="footer-links">
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Sign Up</a></li>
+          <li><a href="../admin/dashboard.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul class="footer-links" style="flex-direction: row; gap: 16px;">
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="GitHub"><i class="fab fa-github" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" style="font-size: 1.25rem;"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CMSBlog. All rights reserved.</p>
+      <p>Designed for premium SaaS presentation.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/blog.js"></script>
+</body>
+</html>

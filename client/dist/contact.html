@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - CMS Blog Platform</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Reach out to our support or editorial teams for inquiries and feedback.">
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <nav class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="logo" id="site-logo">
+        <i class="fas fa-cubes"></i> CMS<span>Blog</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions-container">
+        <!-- Injected dynamically by blog.js based on auth state -->
+        <button class="btn-icon" id="theme-toggle" title="Toggle Theme"><i id="theme-icon" class="fas fa-moon"></i></button>
+        <button class="btn-icon" id="bookmarks-toggle" title="View Bookmarks"><i class="fas fa-bookmark"></i></button>
+        <a href="login.html" class="btn btn-secondary">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contact Workspace -->
+  <main class="container" style="padding: 60px 0;">
+    <div style="max-width: 800px; margin: 0 auto 60px; text-align: center;">
+      <span class="hero-tag" style="margin-bottom: 16px;">Get In Touch</span>
+      <h1 style="font-size: 2.75rem; margin-bottom: 24px; font-weight:800;">Let's start a conversation.</h1>
+      <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.7;">Have questions about our CMS capabilities, partnerships, or writing policies? Send us a message and our team will get back to you shortly.</p>
+    </div>
+
+    <div class="hero-grid" style="align-items: start; gap: 48px;">
+      <!-- Contact Cards & Info -->
+      <div style="display:flex; flex-direction:column; gap:28px;">
+        <h2 style="font-size: 1.75rem; margin-bottom: 10px;">Contact Information</h2>
+        
+        <div style="display:flex; gap:16px; background-color:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; box-shadow:var(--shadow-sm);">
+          <i class="fas fa-envelope" style="font-size: 1.5rem; color:var(--primary); margin-top:4px;"></i>
+          <div>
+            <h4 style="font-size: 1.1rem; margin-bottom:4px;">Email Support</h4>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:6px;">We respond to critical messages within 24 hours.</p>
+            <a href="mailto:support@cms.com" style="color:var(--primary); font-weight:600;">support@cms.com</a>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px; background-color:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; box-shadow:var(--shadow-sm);">
+          <i class="fas fa-map-marker-alt" style="font-size: 1.5rem; color:var(--primary); margin-top:4px;"></i>
+          <div>
+            <h4 style="font-size: 1.1rem; margin-bottom:4px;">HQ Office</h4>
+            <p style="color:var(--text-muted); font-size:0.95rem;">100 Pine Street, Suite 1200<br>San Francisco, CA 94111</p>
+          </div>
+        </div>
+
+        <!-- Styled Map Placeholder -->
+        <div style="height:200px; background:linear-gradient(135deg, rgba(37,99,235,0.05), rgba(34,197,94,0.05)); border:1px dashed var(--border); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:var(--text-muted);">
+          <i class="fas fa-map-marked-alt" style="font-size: 2.5rem;"></i>
+          <span style="font-size:0.9rem; font-weight:600;">Interactive Map Container</span>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div style="background-color:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:40px; box-shadow:var(--shadow-md);">
+        <h3 style="font-size: 1.5rem; margin-bottom: 24px;">Send Message</h3>
+        
+        <form id="contact-form" style="display:flex; flex-direction:column; gap:20px;">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="contact-name" class="editor-input" required placeholder="John Doe">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="contact-email" class="editor-input" required placeholder="john@example.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" id="contact-subject" class="editor-input" required placeholder="How can we help?">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea id="contact-message" class="editor-input" style="min-height:140px; resize:vertical;" required placeholder="Type your message details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3><i class="fas fa-cubes"></i> CMS<span>Blog</span></h3>
+        <p>A professional frontend-only CMS blog platform built with vanilla HTML, CSS, and JS. Zero dependencies, maximum performance.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Member Portal</h4>
+        <ul class="footer-links">
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Sign Up</a></li>
+          <li><a href="../admin/dashboard.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul class="footer-links" style="flex-direction: row; gap: 16px;">
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="GitHub"><i class="fab fa-github" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" style="font-size: 1.25rem;"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CMSBlog. All rights reserved.</p>
+      <p>Designed for premium SaaS presentation.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module">
+    import { showToast } from '../js/blog.js';
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast("Thank you! Your message has been sent.", "success");
+      e.target.reset();
+    });
+  </script>
+  <script type="module" src="../js/blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Post - CMS Blog Platform</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Read full article insight on CMS Blog Platform.">
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <nav class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="logo" id="site-logo">
+        <i class="fas fa-cubes"></i> CMS<span>Blog</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions-container">
+        <!-- Injected dynamically by blog.js based on auth state -->
+        <button class="btn-icon" id="theme-toggle" title="Toggle Theme"><i id="theme-icon" class="fas fa-moon"></i></button>
+        <button class="btn-icon" id="bookmarks-toggle" title="View Bookmarks"><i class="fas fa-bookmark"></i></button>
+        <a href="login.html" class="btn btn-secondary">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Post Content wrapper -->
+  <main class="container" style="padding: 40px 0;">
+    <div id="post-detail-container">
+      <!-- Loaded dynamically by blog.js -->
+      <div style="text-align: center; padding: 100px 0;">
+        <i class="fas fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--primary);"></i>
+        <p style="margin-top: 16px; color: var(--text-muted);">Fetching article content...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3><i class="fas fa-cubes"></i> CMS<span>Blog</span></h3>
+        <p>A professional frontend-only CMS blog platform built with vanilla HTML, CSS, and JS. Zero dependencies, maximum performance.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Member Portal</h4>
+        <ul class="footer-links">
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Sign Up</a></li>
+          <li><a href="../admin/dashboard.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul class="footer-links" style="flex-direction: row; gap: 16px;">
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="GitHub"><i class="fab fa-github" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" style="font-size: 1.25rem;"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CMSBlog. All rights reserved.</p>
+      <p>Designed for premium SaaS presentation.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/blog.js"></script>
+</body>
+</html>

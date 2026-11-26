@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users - CMS Admin</title>
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="../public/index.html" class="logo"><i class="fas fa-cubes"></i> CMS<span>Blog</span></a>
+        <button class="sidebar-toggle" id="sidebar-close-btn" style="display:none;"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html" class="sidebar-item-link" id="link-dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="posts.html" class="sidebar-item-link" id="link-posts"><i class="fas fa-newspaper"></i> Posts</a></li>
+        <li><a href="editor.html" class="sidebar-item-link" id="link-editor"><i class="fas fa-edit"></i> Write Post</a></li>
+        <li class="admin-only"><a href="comments.html" class="sidebar-item-link" id="link-comments"><i class="fas fa-comments"></i> Comments</a></li>
+        <li class="admin-only"><a href="users.html" class="sidebar-item-link" id="link-users"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="settings.html" class="sidebar-item-link" id="link-settings"><i class="fas fa-cog"></i> Settings</a></li>
+        <li><a href="profile.html" class="sidebar-item-link" id="link-profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <img id="sidebar-avatar" src="" alt="User" class="sidebar-user-avatar">
+        <div class="sidebar-user-info">
+          <span id="sidebar-username" class="sidebar-user-name">Loading...</span>
+          <span id="sidebar-role" class="sidebar-user-role">Role</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-open-btn"><i class="fas fa-bars"></i></button>
+          <span style="font-weight: 600; font-size:1.1rem; color:var(--text);" id="topbar-title">User Logs</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-icon" id="admin-theme-toggle" title="Toggle Theme"><i id="admin-theme-icon" class="fas fa-moon"></i></button>
+          <a href="./public/index.html" class="btn btn-secondary btn-icon" title="View Site"><i class="fas fa-external-link-alt"></i></a>
+          <button id="admin-logout-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="admin-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem;">Manage Users</h1>
+            <p class="page-title-desc">Control user profiles, update roles, or suspend active logins.</p>
+          </div>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="dashboard-card" style="padding:20px; gap:0;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; width:100%;">
+            <div style="display:flex; gap:12px; flex-wrap:wrap; flex-grow:1;">
+              <div class="admin-search-wrapper" style="width:100%; max-width:280px;">
+                <i class="fas fa-search search-icon" style="left:12px;"></i>
+                <input type="text" id="users-search" class="admin-search-input" placeholder="Search by name, username, email...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="dashboard-card">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>User Profile</th>
+                  <th>Email Address</th>
+                  <th>System Role</th>
+                  <th>Status</th>
+                  <th style="width: 120px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <!-- Dynamically populated -->
+                <tr>
+                  <td colspan="5" style="text-align:center; padding:30px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 1.5rem; color: var(--primary);"></i>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/auth.js"></script>
+  <script type="module" src="../js/users.js"></script>
+</body>
+</html>

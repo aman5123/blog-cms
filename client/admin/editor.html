@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor - CMS Admin</title>
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/editor.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="../public/index.html" class="logo"><i class="fas fa-cubes"></i> CMS<span>Blog</span></a>
+        <button class="sidebar-toggle" id="sidebar-close-btn" style="display:none;"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html" class="sidebar-item-link" id="link-dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="posts.html" class="sidebar-item-link" id="link-posts"><i class="fas fa-newspaper"></i> Posts</a></li>
+        <li><a href="editor.html" class="sidebar-item-link" id="link-editor"><i class="fas fa-edit"></i> Write Post</a></li>
+        <li class="admin-only"><a href="comments.html" class="sidebar-item-link" id="link-comments"><i class="fas fa-comments"></i> Comments</a></li>
+        <li class="admin-only"><a href="users.html" class="sidebar-item-link" id="link-users"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="settings.html" class="sidebar-item-link" id="link-settings"><i class="fas fa-cog"></i> Settings</a></li>
+        <li><a href="profile.html" class="sidebar-item-link" id="link-profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <img id="sidebar-avatar" src="" alt="User" class="sidebar-user-avatar">
+        <div class="sidebar-user-info">
+          <span id="sidebar-username" class="sidebar-user-name">Loading...</span>
+          <span id="sidebar-role" class="sidebar-user-role">Role</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-open-btn"><i class="fas fa-bars"></i></button>
+          <span style="font-weight: 600; font-size:1.1rem; color:var(--text);" id="topbar-title">Post Composer</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-icon" id="admin-theme-toggle" title="Toggle Theme"><i id="admin-theme-icon" class="fas fa-moon"></i></button>
+          <a href="../public/index.html" class="btn btn-secondary btn-icon" title="View Site"><i class="fas fa-external-link-alt"></i></a>
+          <button id="admin-logout-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="admin-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem;" id="editor-page-title">Write Article</h1>
+            <p class="page-title-desc">Compose your story, format text using HTML, set metadata, and publish immediately.</p>
+          </div>
+        </div>
+
+        <!-- Editor Grid -->
+        <div class="editor-grid">
+          <!-- Main Area -->
+          <div class="editor-main-panel">
+            <input type="text" id="editor-title" class="editor-title-input" required placeholder="Enter article title here...">
+            
+            <div class="editor-slug-wrapper">
+              <span>Permalink:</span>
+              <span>/posts/</span>
+              <input type="text" id="editor-slug" class="editor-slug-input" required placeholder="url-slug">
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="editor-mode-tabs">
+              <button class="editor-mode-tab active" data-mode="write">Write</button>
+              <button class="editor-mode-tab" data-mode="preview">Preview</button>
+            </div>
+
+            <!-- Editor Textarea / Live Preview -->
+            <textarea id="editor-content" class="editor-rich-textarea" placeholder="Start typing your article here... Support standard HTML elements (e.g. &lt;h3&gt;, &lt;p&gt;, &lt;blockquote&gt;, &lt;pre&gt;&lt;code&gt;)."></textarea>
+            
+            <div id="editor-preview" class="editor-live-preview">
+              <!-- Loaded dynamically on toggle preview tab -->
+            </div>
+
+            <!-- Bottom Actions -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+              <div class="autosave-indicator" id="autosave-time">
+                <!-- Shows autosaved timestamp -->
+              </div>
+              <div class="editor-actions">
+                <button id="btn-save-draft" class="btn btn-secondary"><i class="fas fa-save"></i> Save Draft</button>
+                <button id="btn-publish" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Publish Article</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Options Sidebar -->
+          <div class="editor-options-panel">
+            <!-- Cover image -->
+            <div class="editor-option-group">
+              <span class="form-label">Cover Image</span>
+              <div class="cover-image-uploader" id="cover-preview-trigger">
+                <button class="remove-cover-btn" id="remove-cover-btn" style="display:none;">Remove Image</button>
+                <div class="cover-image-preview-box" id="cover-preview-box">
+                  <i class="fas fa-cloud-upload-alt" style="font-size:2rem;"></i>
+                  <span style="font-size:0.8rem; text-align:center; padding: 0 12px;">Click to upload image file</span>
+                </div>
+                <input type="file" id="cover-file" class="cover-image-input-file" accept="image/*">
+              </div>
+              
+              <!-- Optional URL input -->
+              <input type="text" id="cover-url-input" class="editor-input" style="font-size:0.8rem; margin-top:8px;" placeholder="Or paste image URL here...">
+            </div>
+
+            <!-- Categories -->
+            <div class="editor-option-group">
+              <label class="form-label" for="editor-category">Category</label>
+              <select id="editor-category" class="editor-select">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+
+            <!-- Tags -->
+            <div class="editor-option-group">
+              <label class="form-label" for="editor-tags">Tags</label>
+              <input type="text" id="editor-tags" class="editor-input" placeholder="WebDev, AI, Design (comma separated)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/auth.js"></script>
+  <script type="module" src="../js/editor.js"></script>
+</body>
+</html>

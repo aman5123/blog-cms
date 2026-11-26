@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CMS Admin</title>
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="../public/index.html" class="logo"><i class="fas fa-cubes"></i> CMS<span>Blog</span></a>
+        <button class="sidebar-toggle" id="sidebar-close-btn" style="display:none;"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html" class="sidebar-item-link" id="link-dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="posts.html" class="sidebar-item-link" id="link-posts"><i class="fas fa-newspaper"></i> Posts</a></li>
+        <li><a href="editor.html" class="sidebar-item-link" id="link-editor"><i class="fas fa-edit"></i> Write Post</a></li>
+        <li class="admin-only"><a href="comments.html" class="sidebar-item-link" id="link-comments"><i class="fas fa-comments"></i> Comments</a></li>
+        <li class="admin-only"><a href="users.html" class="sidebar-item-link" id="link-users"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="settings.html" class="sidebar-item-link" id="link-settings"><i class="fas fa-cog"></i> Settings</a></li>
+        <li><a href="profile.html" class="sidebar-item-link" id="link-profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <img id="sidebar-avatar" src="" alt="User" class="sidebar-user-avatar">
+        <div class="sidebar-user-info">
+          <span id="sidebar-username" class="sidebar-user-name">Loading...</span>
+          <span id="sidebar-role" class="sidebar-user-role">Role</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-open-btn"><i class="fas fa-bars"></i></button>
+          <span style="font-weight: 600; font-size:1.1rem; color:var(--text);" id="topbar-title">Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-icon" id="admin-theme-toggle" title="Toggle Theme"><i id="admin-theme-icon" class="fas fa-moon"></i></button>
+          <a href="../public/index.html" class="btn btn-secondary btn-icon" title="View Site"><i class="fas fa-external-link-alt"></i></a>
+          <button id="admin-logout-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="admin-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1 style="font-size: 1.75rem;">Welcome to your Dashboard</h1>
+            <p class="page-title-desc">Here is the active status overview of your blog platform.</p>
+          </div>
+          <a href="editor.html" class="btn btn-primary"><i class="fas fa-plus"></i> Write Post</a>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-info">
+              <span class="metric-label">Total Posts</span>
+              <span class="metric-value" id="stat-total-posts">0</span>
+            </div>
+            <div class="metric-icon-wrapper metric-icon-posts">
+              <i class="fas fa-newspaper"></i>
+            </div>
+          </div>
+
+          <div class="metric-card" id="users-metric-card">
+            <div class="metric-info">
+              <span class="metric-label">Total Users</span>
+              <!-- Replaced dynamically for authors to show Views -->
+              <span class="metric-value" id="stat-total-views">0</span>
+            </div>
+            <div class="metric-icon-wrapper metric-icon-users">
+              <i class="fas fa-users"></i>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-info">
+              <span class="metric-label">Total Comments</span>
+              <span class="metric-value" id="stat-total-comments">0</span>
+            </div>
+            <div class="metric-icon-wrapper metric-icon-comments">
+              <i class="fas fa-comments"></i>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-info">
+              <span class="metric-label">Draft Posts</span>
+              <span class="metric-value" id="stat-draft-posts">0</span>
+            </div>
+            <div class="metric-icon-wrapper metric-icon-views">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Grid -->
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <div class="card-header-admin">
+              <span class="card-title-admin"><i class="fas fa-chart-line" style="color:var(--primary); margin-right:8px;"></i> Traffic Analytics</span>
+            </div>
+            <div class="chart-placeholder">
+              <canvas id="analyticsChart"></canvas>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-header-admin">
+              <span class="card-title-admin"><i class="fas fa-history" style="color:var(--primary); margin-right:8px;"></i> Recent Activity</span>
+            </div>
+            <div class="activity-list" id="activity-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Posts Table -->
+        <div class="dashboard-card">
+          <div class="card-header-admin">
+            <span class="card-title-admin"><i class="fas fa-folder-open" style="color:var(--primary); margin-right:8px;"></i> Recent Articles</span>
+            <a href="posts.html" class="auth-link" style="font-size:0.9rem;">View All Posts</a>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Post Title</th>
+                  <th>Category</th>
+                  <th>Publish Date</th>
+                  <th>Status</th>
+                  <th>Views</th>
+                </tr>
+              </thead>
+              <tbody id="recent-posts-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/auth.js"></script>
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

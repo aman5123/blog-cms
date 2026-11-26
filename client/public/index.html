@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS Blog Platform - Insights & Tech Journal</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover professional technical articles, design systems ideas, and AI growth strategies written by our community.">
+  <meta name="keywords" content="CMS, Blog, Technology, Web Design, Artificial Intelligence, SaaS">
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <nav class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="logo" id="site-logo">
+        <i class="fas fa-cubes"></i> CMS<span>Blog</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions-container">
+        <!-- Injected dynamically by blog.js based on auth state -->
+        <button class="btn-icon" id="theme-toggle" title="Toggle Theme"><i id="theme-icon" class="fas fa-moon"></i></button>
+        <button class="btn-icon" id="bookmarks-toggle" title="View Bookmarks"><i class="fas fa-bookmark"></i></button>
+        <a href="login.html" class="btn btn-secondary">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid" id="hero-post-wrapper">
+      <!-- Injected dynamically by blog.js -->
+      <div style="grid-column: 1 / -1; text-align: center; padding: 40px 0;">
+        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Posts Grid -->
+  <main class="container" style="padding: 40px 0;">
+    <h2 style="font-size: 1.85rem; margin-bottom: 8px;">Explore Articles</h2>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">Filter posts by interest categories or search using keywords</p>
+
+    <!-- Filter/Search Toolbar -->
+    <div class="filter-search-bar">
+      <div class="categories-tabs" id="categories-tabs-container">
+        <!-- Injected dynamically by blog.js -->
+      </div>
+      
+      <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="search-input" class="search-input" placeholder="Search articles...">
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="posts-grid" id="latest-posts-grid">
+      <!-- Injected dynamically by blog.js -->
+    </div>
+  </main>
+
+  <!-- Newsletter Section -->
+  <section class="container" style="padding: 20px 0 60px;">
+    <div class="newsletter-section">
+      <h2>Stay Ahead of the Curve</h2>
+      <p>Subscribe to our newsletter and receive curated articles on design systems, code architecture, and AI strategy straight to your inbox.</p>
+      
+      <form class="newsletter-form" id="news-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+        <input type="email" class="newsletter-input" required placeholder="Enter your email address">
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3><i class="fas fa-cubes"></i> CMS<span>Blog</span></h3>
+        <p>A professional frontend-only CMS blog platform built with vanilla HTML, CSS, and JS. Zero dependencies, maximum performance.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Member Portal</h4>
+        <ul class="footer-links">
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Sign Up</a></li>
+          <li><a href="../admin/dashboard.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul class="footer-links" style="flex-direction: row; gap: 16px;">
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="GitHub"><i class="fab fa-github" style="font-size: 1.25rem;"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" style="font-size: 1.25rem;"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CMSBlog. All rights reserved.</p>
+      <p>Designed for premium SaaS presentation.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - CMS Blog Platform</title>
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="index.html" class="auth-logo">
+          <i class="fas fa-cubes"></i> CMS<span>Blog</span>
+        </a>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Join us to start writing and bookmarking insights</p>
+      </div>
+
+      <form class="auth-form" id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="register-username">Username</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-at form-icon"></i>
+            <input type="text" id="register-username" class="form-control" required placeholder="janesmith">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-name">Full Name</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-user form-icon"></i>
+            <input type="text" id="register-name" class="form-control" required placeholder="Jane Smith">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-email">Email Address</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-envelope form-icon"></i>
+            <input type="email" id="register-email" class="form-control" required placeholder="jane@domain.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-password">Password</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-lock form-icon"></i>
+            <input type="password" id="register-password" class="form-control" required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-confirm">Confirm Password</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-lock form-icon"></i>
+            <input type="password" id="register-confirm" class="form-control" required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="padding: 12px; font-size:1rem; margin-top: 10px;">Sign Up</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Already have an account? <a href="login.html" class="auth-link">Sign In</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/auth.js"></script>
+</body>
+</html>

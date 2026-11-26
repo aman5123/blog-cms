@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CMS Blog Platform</title>
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="index.html" class="auth-logo">
+          <i class="fas fa-cubes"></i> CMS<span>Blog</span>
+        </a>
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to access your dashboard and manage articles</p>
+      </div>
+
+      <form class="auth-form" id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-envelope form-icon"></i>
+            <input type="email" id="login-email" class="form-control" required placeholder="name@domain.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-lock form-icon"></i>
+            <input type="password" id="login-password" class="form-control" required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="login-remember">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="auth-link" onclick="alert('Forgot password dummy trigger. Default passwords: admin123 (admin@cms.com) or author123 (author@cms.com)')">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="padding: 12px; font-size:1rem;">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Don't have an account? <a href="register.html" class="auth-link">Create one</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/auth.js"></script>
+</body>
+</html>
