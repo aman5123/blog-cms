@@ -1,7 +1,11 @@
 import { Post } from '../models/Post.js';
 import { Category } from '../models/Category.js';
 import { isInMemoryFallback } from '../config/db.js';
+<<<<<<< HEAD
 import { mockPosts, mockCategories } from '../config/mockStore.js';
+=======
+import { mockPosts } from '../config/mockStore.js';
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 
 // @desc Get all posts with filtering & search
 // @route GET /api/posts
@@ -12,6 +16,7 @@ export const getPosts = async (req, res) => {
     if (isInMemoryFallback) {
       let filtered = [...mockPosts];
       if (status) filtered = filtered.filter((p) => p.status === status);
+<<<<<<< HEAD
       if (categoryId) {
         filtered = filtered.filter(
           (p) =>
@@ -21,13 +26,20 @@ export const getPosts = async (req, res) => {
             p.category?.id === categoryId
         );
       }
+=======
+      if (categoryId) filtered = filtered.filter((p) => p.category === categoryId);
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
       if (search) {
         const q = search.toLowerCase();
         filtered = filtered.filter(
           (p) =>
             p.title.toLowerCase().includes(q) ||
             p.content.toLowerCase().includes(q) ||
+<<<<<<< HEAD
             p.tags?.some((t) => t.toLowerCase().includes(q))
+=======
+            p.tags.some((t) => t.toLowerCase().includes(q))
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
         );
       }
       return res.json(filtered);
@@ -35,12 +47,16 @@ export const getPosts = async (req, res) => {
 
     let query = {};
     if (status) query.status = status;
+<<<<<<< HEAD
     if (categoryId) {
       query.$or = [
         { category: categoryId },
         { categoryName: new RegExp(`^${categoryId}$`, 'i') },
       ];
     }
+=======
+    if (categoryId) query.category = categoryId;
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     if (search) {
       query.$or = [
         { title: { $regex: search, $options: 'i' } },
@@ -196,6 +212,7 @@ export const createPost = async (req, res) => {
 
     let catName = 'General';
     if (categoryId) {
+<<<<<<< HEAD
       const mockCat = mockCategories.find((c) => c.id === categoryId || c._id === categoryId || c.name.toLowerCase() === String(categoryId).toLowerCase());
       if (mockCat) {
         catName = mockCat.name;
@@ -203,6 +220,10 @@ export const createPost = async (req, res) => {
         const cat = await Category.findById(categoryId).catch(() => null);
         if (cat) catName = cat.name;
       }
+=======
+      const cat = await Category.findById(categoryId).catch(() => null);
+      if (cat) catName = cat.name;
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
     }
 
     const currentAuthorName = authorName || req.user?.name || req.user?.username || 'Author';

@@ -1,14 +1,18 @@
 import mongoose from 'mongoose';
+<<<<<<< HEAD
 import dns from 'dns';
 
 // Fix Node.js Windows DNS SRV lookup issue for mongodb+srv://
 try {
   dns.setDefaultResultOrder('ipv4first');
 } catch (e) {}
+=======
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 
 export let isInMemoryFallback = false;
 
 export const connectDB = async () => {
+<<<<<<< HEAD
   const connStr = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/cms_blog';
   mongoose.set('strictQuery', false);
 
@@ -35,5 +39,22 @@ export const connectDB = async () => {
       isInMemoryFallback = true;
       return false;
     }
+=======
+  try {
+    const connStr = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/cms_blog';
+    mongoose.set('strictQuery', false);
+    
+    const timeout = process.env.MONGODB_URI ? 10000 : 2500;
+    const conn = await mongoose.connect(connStr, {
+      serverSelectionTimeoutMS: timeout
+    });
+
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    return true;
+  } catch (error) {
+    console.warn(`MongoDB Connection Warning (${error.message}). Activating In-Memory Persistence Fallback...`);
+    isInMemoryFallback = true;
+    return false;
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
   }
 };

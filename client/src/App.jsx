@@ -1,9 +1,16 @@
+<<<<<<< HEAD
 import React, { useState } from 'react';
+=======
+import React from 'react';
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './components/ToastContainer';
+<<<<<<< HEAD
 import AISidebar from './components/AISidebar';
+=======
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
 
 // Public pages
 import Home from './pages/Home';
@@ -50,8 +57,11 @@ function PublicOnlyRoute({ children }) {
 }
 
 export default function App() {
+<<<<<<< HEAD
   const [aiOpen, setAiOpen] = useState(false);
 
+=======
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -82,6 +92,7 @@ export default function App() {
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+<<<<<<< HEAD
 
           {/* Global AI Sidebar Toggle (available on all pages) */}
           <button
@@ -109,6 +120,8 @@ export default function App() {
             isOpen={aiOpen}
             onClose={() => setAiOpen(false)}
           />
+=======
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
         </ToastProvider>
       </ThemeProvider>
       </AuthProvider>

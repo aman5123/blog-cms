@@ -123,6 +123,7 @@ console.log(sum(5, 10));</code></pre>
     title: "SaaS Design Trends: Why Glassmorphism is Making a Comeback",
     slug: "saas-design-trends-glassmorphism",
     content: `<p>In modern web applications, visual hierarchy is key. Glassmorphism - characterized by its frosted-glass look, colorful backdrops, and subtle borders - is once again taking the SaaS world by storm.</p>
+<<<<<<< HEAD
     <p>Its primary advantage is depth. By layering transparent elements, you establish structured overlays that direct user attention without feeling cluttered.</p>
     <h3>How to Implement Glassmorphism in CSS</h3>
     <pre><code>.glass-card {
@@ -823,6 +824,17 @@ export const cacheMiddleware = (ttl = 300) => async (req, res, next) => {
     readingTime: "7 min read",
     status: "published",
     views: 1456
+=======
+    <p>Its primary advantage is depth. By layering transparent elements, you establish structured overlays that direct user attention without feeling cluttered.</p>`,
+    categoryId: 3,
+    tags: ["Design", "SaaS", "CSS"],
+    coverImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
+    authorId: 2,
+    publishDate: "",
+    readingTime: "3 min read",
+    status: "draft",
+    views: 0
+>>>>>>> 89fcc23e0bf86998a7d86654bb452e12a5f5e581
   }
 ];
 
